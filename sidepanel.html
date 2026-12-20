@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ja">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sidebar</title>
+  <link rel="stylesheet" href="style.css" />
+  <body>
+    <header>
+      <div class="line">
+        <div id="badge"></div>
+        <button id="space" aria-expanded="false" aria-controls="choices">
+          <span id="spaceName"></span>
+        </button>
+        <div id="choices" hidden></div>
+        <button id="settings" title="表示設定"></button>
+      </div>
+      <label class="line search" id="searchBar" hidden
+        ><span id="glass"></span
+        ><input
+          id="query"
+          type="search"
+          placeholder="全スペースとタブを検索"
+          aria-label="検索"
+        /><kbd>Esc</kbd></label
+      >
+      <div id="tiles"></div>
+    </header>
+    <main>
+      <div class="line section">
+        <strong id="caption">ブックマーク</strong
+        ><button id="fold" title="すべて折りたたむ"></button>
+      </div>
+      <div id="tree"></div>
+      <div class="line section divider">
+        <strong>開いているタブ</strong>
+        <button id="add" title="新しいタブ"></button>
+      </div>
+      <div id="tabs"></div>
+      <p id="status" role="status"></p>
+    </main>
+    <footer>
+      <button id="library" title="ブックマーク マネージャ"></button>
+      <div id="switcher"></div>
+      <button id="newTab" title="新しいタブ"></button>
+    </footer>
+    <dialog id="options">
+      <form method="dialog">
+        <div class="line">
+          <h2>表示設定</h2>
+          <button id="done" title="閉じる"></button>
+        </div>
+        <label>スペースの親フォルダ<select id="root"></select></label>
+        <label
+          >テーマ<select id="mode">
+            <option value="auto">システムに合わせる</option>
+            <option value="dark">ダーク</option>
+            <option value="light">ライト</option>
+          </select></label
+        >
+        <label
+          >このスペースの色
+          <div id="colors" class="line"></div
+        ></label>
+        <label
+          >行間<select id="density">
+            <option value="32">コンパクト</option>
+            <option value="39">標準</option>
+            <option value="46">ゆったり</option>
+          </select></label
+        >
+        <label
+          >文字サイズ<input id="size" type="range" min="12" max="18"
+        /></label>
+        <label
+          >お気に入りの列数<input id="cols" type="range" min="3" max="6"
+        /></label>
+        <label
+          ><input id="alwaysSearch" type="checkbox" /> 検索欄を常に表示（ /
+          で呼び出し）</label
+        ><label
+          ><input id="labels" type="checkbox" /> 固定タイルに名前を表示</label
+        ><label
+          ><input id="hideBookmarks" type="checkbox" />
+          このスペースのブックマークをタブ一覧から隠す</label
+        ><label
+          ><input id="hidePinned" type="checkbox" />
+          固定したURLをタブ一覧から隠す</label
+        ><label
+          ><input id="reuse" type="checkbox" /> 同じURLのタブに切り替える</label
+        >
+        <p>
+          ブックマークの星で上部に固定。ドラッグで表示順を変更できます。タブを上部にドロップすると固定、フォルダにドロップするとChromeに保存します。
+        </p>
+      </form>
+    </dialog>
+    <dialog id="rename" aria-labelledby="editTitle">
+      <form id="editForm">
+        <div class="line">
+          <h2 id="editTitle"></h2>
+          <button type="button" id="cancelName" aria-label="閉じる">×</button>
+        </div>
+        <label>表示名<input id="alias" autocomplete="off" autofocus /></label>
+        <p id="original"></p>
+        <button class="primary" type="submit">保存</button>
+        <button type="button" id="restore">元のタイトルに戻す</button>
+        <button type="button" id="unpin">固定解除</button>
+      </form>
+    </dialog>
+    <script type="module" src="panel.js"></script>
+  </body>
+</html>
