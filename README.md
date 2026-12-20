@@ -1,46 +1,36 @@
 # Sidebar
 
-Chrome 141 以降向けのサイドパネル拡張です。ビルド、サーバー、外部 API は不要です。
+Turn Chrome bookmark folders into spaces. Each space has its own favorites and
+a collapsible bookmark tree, with open tabs from the current window below.
 
-## インストール
+Requires **Chrome 141 or later**. The interface is in Japanese. No build step or server is required.
 
-1. Chrome で `chrome://extensions/` を開き、デベロッパー モードをオンにします。
-2. 「パッケージ化されていない拡張機能を読み込む」で、この README と manifest.json があるフォルダを選びます。管理者が制限している場合は管理者に確認してください。
-3. ツールバーの拡張機能メニューから Sidebar を固定し、アイコンまたは Option + Shift + A で開閉できます。キーが競合する場合は `chrome://extensions/shortcuts` で変更できます。
-4. Chrome のデザイン設定で Chrome パネルを左に配置できます。縦型タブとの二列表示が狭ければ、縦型タブ側を折りたたむと広く使えます。
+## Install
 
-## 使い方
+1. Download and extract the repository ZIP, or clone the repository.
+2. Open `chrome://extensions` and enable **Developer mode**.
+3. Click **Load unpacked** and select the folder containing `manifest.json`.
+4. Open **Sidebar** from Chrome’s Extensions menu.
 
-- ブックマークの Arc フォルダ直下をスペースとして表示します。複数ある場合は最初の Arc を使います。右上の設定で任意の親フォルダに変更できます。直下に単独のリンクもある場合は親自身も選べます。
-- 上部の名前か下部の頭文字で切り替えます。スペースはブックマークの表示単位です。ログイン状態や開いているタブは分離しません。
-- 初期の固定候補は各スペースの Favorites の先頭から同じ順に並ぶ共通 URL を最大12件。星で追加・解除、タイルを右クリックして解除できます。固定はスペースごとです。
-- ドラッグで同階層の表示順やタイル順を変更します。ブックマーク本体の編集は左下のボタンから Chrome で行います。
-- パネル内で / キーを押すと検索欄が開き、Esc で解除します。表示設定で常時表示にもできます。選択した親フォルダ以下と現在のウィンドウのタブを検索し、Enter で先頭を開きます。⌘クリックでバックグラウンドに開きます。
-- タブ欄の × は実際のタブを閉じます。通常のリンクは同じウィンドウに同じURLがあればそのタブを選択します。
+## Set up your spaces
 
-## データと更新
+Click the sliders icon and choose a parent bookmark folder from the first
+dropdown. Each direct subfolder becomes a space. For example, choose your
+bookmarks bar to switch between folders like **Work** and **Personal**.
+All spaces share the same Chrome profile and open tabs.
 
-bookmarks でフォルダとリンクを読み、tabs でタブ名とURLを参照します。favicon は Chrome 内蔵のアイコン取得に、sidePanel は表示に使います。独自の送信処理はありません。リンクを開くと通常のブラウザ通信が発生します。
+- Drag a tab to the top to pin it in the current space.
+- Drag a tab into a folder to save it as a Chrome bookmark.
+- Press `/` in the panel to search bookmarks and tabs. Press `Esc` to clear the search.
 
-色、表示順、固定したブックマークの ID などは chrome.storage.local に保存します。設定は同じプロフィールで共有し、複数パネルから同時に編集した場合は後の保存が優先されます。アンインストールすると設定は消えますが、Chrome のブックマークは残ります。
+To change the keyboard shortcut, open `chrome://extensions/shortcuts`.
 
-コードを変更したら拡張機能画面で再読み込みしてパネルを開き直します。
+## Privacy
 
-## タブのドラッグ
+Sidebar reads bookmarks, tab titles, URLs, and favicons from Chrome. It stores
+settings, pinned links, and tab associations locally. It sends no data to an
+external service. Bookmarks you create follow your Chrome sync settings.
 
-パネル内の「開いているタブ」から上部にドラッグすると、現在のスペースにタイトルと URL をローカル保存します。右クリックして「固定解除」で解除できます。通常のフォルダ（Favorites という名前のフォルダも含む）にドロップした場合は Chrome のブックマークを追加します。Chrome の同期設定が適用されます。閉じたフォルダ上で少し待つと展開します。元のタブは閉じません。現在のスペースで固定した URL はタブ一覧から隠れます。表示設定で切り替えられます。
+## License
 
-表示名はダブルクリック、右クリックまたは F2 で編集し、Enter で保存、Esc でキャンセルします。固定タイルとブックマークは別名を設定できます。元のタイトルに戻すと保存済みの名前から先頭の未読件数を除いて表示します。
-現在のスペース内のブックマーク（子フォルダも含む）と URL が完全一致するタブも一覧から隠れます。表示設定から固定分とは個別に切り替えられます。Chrome 本体のタブは保持されます。
-パネルから新しく開いたタブは、Chrome のセッション中はタブIDと元の項目IDを紐付け、URLが変わっても保存済みとして扱います。既存のOutlookメールやAWS、GCP、Terraform、SendGridのログイン画面も一部まとめます。
-
-## タブの復元と折りたたみ
-
-0.6.0 から、パネルで開いた通常の HTTP(S) タブについて、タブ ID、元の項目 ID、元と最終ページの URL の SHA-256 値を chrome.storage.local に保存します。復元記録に生の URL やタイトルは保存しません。タブ単体を閉じると削除します。ウィンドウごとの終了時は次の復元処理まで記録が残る場合があります。
-
-Chrome 起動や拡張機能の更新時に、元の項目が同じ URL のまま存在し、最終 URL に一致するタブと保存記録が各 1 件で、別タブとの競合がない場合のみ紐付けます。起動時の読み込みが遅れたタブや URL の変化したタブは復元されないことがあります。同じ URL を再利用した別ページを完全に識別する機能ではありません。タブを自動で開いたり閉じたりはしません。
-
-フォルダを折りたたむと現在のタブに対応する項目だけを直下に表示します。タブを切り替えると追従します。
-現在のスペースで上部の Favorites に固定した URL と完全に一致する項目は、フォルダの開閉にかかわらずブックマーク一覧から隠れます。上部のアイコンを右クリックして固定解除すると、元のブックマークが再表示されます。Chrome のブックマーク自体は変更しません。
-
-「すべて折りたたむ」は現在のスペースの下位フォルダも閉じます。開いているフォルダがないときはボタンが薄くなります。
+[MIT](LICENSE)
